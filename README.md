@@ -1,10 +1,35 @@
-# ai-meta-prompting-ultimate-risk-game
+# European Theatre: Total Conflict ⚔️
 
 Dominate the European Theatre in this WWII turn-based strategy game. Command factions under leaders like Churchill or Hitler. Deploy iconic units—from Panzers to U-Boats—manage resources, and battle for territory. Victory awaits.
 
 ## 🌐 Live Deployment
 
 🚀 **Production**: [https://ai-meta-prompting-ultimate-risk-game.dilger.dev](https://ai-meta-prompting-ultimate-risk-game.dilger.dev)
+
+## 🎮 Game Features
+
+### Gameplay
+- **Turn-Based Combat**: Classic Player 1 vs Player 2 gameplay
+- **Multiple Factions**: Germany, Britain, USA, Canada, and Russia
+- **Iconic Leaders**: Hitler, Churchill, Eisenhower, King, and Stalin
+- **Diverse Units**: SS, Panzers, U-Boats, SAS, Airborne, B-17s, and more
+- **Resource Management**: War Funds regenerate each turn
+- **Simple Combat**: Attacker power vs Defender defense
+
+### Map Features
+- **15x15 Grid Battlefield**: Representing the European theatre
+- **Color-Coded Terrain**:
+  - Blue = English Channel
+  - Green = Plains/Forests
+  - Grey = Mountains
+- **Historic Landmarks**: Paris, Berlin, London, Moscow, Rome, Madrid
+
+### Technical Features
+- **Single-File HTML5 Game**: Complete game in one file
+- **Canvas Rendering**: All graphics via HTML5 Canvas API
+- **Vanilla JavaScript**: No frameworks or libraries
+- **Error Handling**: Graceful handling of invalid moves
+- **Audio Support**: Background music with user-triggered playback
 
 ## 🚀 Quick Start
 
@@ -18,6 +43,8 @@ npm install
 
 # Run locally
 npm run dev
+
+# Open http://localhost:8787 in your browser
 ```
 
 ## 📦 Deployment
@@ -29,6 +56,23 @@ This project automatically deploys to Cloudflare Workers when you push to the ma
 npm run deploy
 ```
 
+## 🎯 How to Play
+
+1. **Select a Unit**: Click on your units to select them
+2. **Move**: Click on a tile within 2 spaces to move
+3. **Attack**: Move onto an enemy unit to initiate combat
+4. **Recruit**: Spend 50 War Funds to recruit new units
+5. **End Turn**: Pass control to the next faction
+
+### Combat System
+- If attacker.power > defender.defense: Defender destroyed
+- Otherwise: Defender survives (may counter-attack)
+
+### Resources
+- Starting funds: 100 War Funds
+- Per-turn income: 30 War Funds
+- Unit cost: 50 War Funds
+
 ## 🛠️ Development
 
 ### Local Development
@@ -38,13 +82,17 @@ npm run dev
 
 # Run tests
 npm test
-
-# Build for production
-npm run build
 ```
 
-### Environment Variables
-- `CLOUDFLARE_API_TOKEN`: Used for deployment (set in GitHub Secrets)
+### Project Structure
+```
+├── src/
+│   └── index.js          # Cloudflare Worker with embedded game
+├── public/
+│   └── game.html         # Standalone game file
+├── wrangler.toml         # Cloudflare configuration
+└── package.json          # Dependencies
+```
 
 ## 📝 Requirements
 
